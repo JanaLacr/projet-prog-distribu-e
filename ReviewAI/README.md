@@ -1,9 +1,21 @@
 
+
 # ReviewAI – Customer Intelligence Platform
+
+**Projet réalisé par :**
+- Jana Laouchir
+- Assia Aouimeur
+
+**Formation :** Master MLSD
+
+**Matière :** Programmation distribuée
+
+**Année universitaire :** 2026-2027
 
 ## 1. Présentation du projet
 
 ReviewAI est une application distribuée d'analyse intelligente des avis clients, réalisée dans le cadre du Master MLSD et du cours de programmation distribuée.
+
 
 L'objectif du projet est de permettre aux entreprises d'exploiter automatiquement les commentaires de leurs clients grâce au Machine Learning, de mesurer leur satisfaction et de générer des alertes lorsqu'un avis négatif est détecté.
 
