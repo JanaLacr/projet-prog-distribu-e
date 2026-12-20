@@ -1,0 +1,13 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: sentiment-strict-mtls
+  namespace: default
+
+spec:
+  selector:
+    matchLabels:
+      app: sentiment-service
+
+  mtls:
+    mode: STRICT

@@ -1,0 +1,64 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentiment-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sentiment-service
+      
+  template:
+    metadata:
+      labels:
+        app: sentiment-service
+        sidecar.istio.io/inject: "true"
+    spec:
+      serviceAccountName: sentiment-sa
+      automountServiceAccountToken: false
+      containers:
+        - name: sentiment-service
+          image: janalacrr/sentiment-service:1.1
+          imagePullPolicy: Always
+          securityContext:
+
+            runAsNonRoot: true
+
+            runAsUser: 10001
+
+            runAsGroup: 10001
+
+            allowPrivilegeEscalation: false
+
+            capabilities:
+
+              drop:
+
+                - ALL
+
+            seccompProfile:
+
+              type: RuntimeDefault
+          ports:
+            - containerPort: 50051
+
+          readinessProbe:
+            tcpSocket:
+              port: 50051
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          livenessProbe:
+            tcpSocket:
+              port: 50051
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "1000m"

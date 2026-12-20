@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Variables sensibles
+.env
+.env.*
+!.env.example
+
+# Certificats et clés privées
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Sauvegardes des bases de données
+*.rdb
+*.dump
+*.backup
+
+# Données d'entraînement
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Système
+.DS_Store
+Thumbs.db

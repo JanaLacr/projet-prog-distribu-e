@@ -1,0 +1,19 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: sentiment-authorization
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: sentiment-service
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            serviceAccounts:
+              - default/review-sa
+      to:
+        - operation:
+            ports:
+              - "50051"

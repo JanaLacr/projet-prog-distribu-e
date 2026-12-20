@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reviewai-auth-test
+  namespace: default
+  labels:
+    sidecar.istio.io/inject: "true"
+spec:
+  serviceAccountName: notification-sa
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  containers:
+    - name: test-client
+      image: janalacrr/sentiment-service:1.1
+      command: ["python", "-c", "import time; time.sleep(3600)"]

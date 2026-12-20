@@ -1,0 +1,93 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: redis
+
+  template:
+    metadata:
+      labels:
+        app: redis
+
+    spec:
+      serviceAccountName: redis-sa
+      automountServiceAccountToken: false
+
+      containers:
+        - name: redis
+          image: redis:7.4-alpine
+          securityContext:
+
+            runAsNonRoot: true
+
+            runAsUser: 999
+
+            runAsGroup: 1000
+
+            allowPrivilegeEscalation: false
+
+            capabilities:
+
+              drop:
+
+                - ALL
+
+            seccompProfile:
+
+              type: RuntimeDefault
+
+          args:
+            - redis-server
+            - --dir
+            - /data
+            - --dbfilename
+            - dump.rdb
+            - --save
+            - "60"
+            - "1"
+
+          ports:
+            - containerPort: 6379
+
+          volumeMounts:
+            - name: redis-storage
+              mountPath: /data
+
+          readinessProbe:
+            exec:
+              command:
+                - redis-cli
+                - ping
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          livenessProbe:
+            exec:
+              command:
+                - redis-cli
+                - ping
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+
+      volumes:
+        - name: redis-storage
+          persistentVolumeClaim:
+            claimName: redis-pvc
