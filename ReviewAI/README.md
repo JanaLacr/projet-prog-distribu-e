@@ -593,7 +593,7 @@ ReviewAI est accessible à distance grâce à un tunnel HTTPS Ngrok.
 
 L'accès est protégé par une authentification :
 - Identifiant : prof
-- Mot de passe : prof:0a3986249b894fbeaf5abaa29d3b506f
+- Mot de passe : 0a3986249b894fbeaf5abaa29d3b506f
 
 L'application est déployée sur un cluster Kubernetes local.
 Son accès à distance nécessite que Docker Desktop, Traefik
