@@ -584,3 +584,18 @@ Le projet met en pratique les concepts de microservices, de communication REST e
 ---
 
 Projet réalisé dans le cadre du Master MLSD – Programmation distribuée – Année universitaire 2026-2027.
+
+## Accès à la démonstration en ligne
+
+Application : https://curled-yonder-robotics.ngrok-free.dev
+
+ReviewAI est accessible à distance grâce à un tunnel HTTPS Ngrok.
+
+L'accès est protégé par une authentification :
+- Identifiant : prof
+- Mot de passe : communiqué au professeur en privé.
+
+L'application est déployée sur un cluster Kubernetes local.
+Son accès à distance nécessite que Docker Desktop, Traefik
+et le tunnel Ngrok restent actifs.
+
